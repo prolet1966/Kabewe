@@ -1,0 +1,7 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.kabewe.smoke301">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
+    <application android:label="Kabewe UI Test" android:allowBackup="false" android:extractNativeLibs="true" android:theme="@android:style/Theme.Material.NoActionBar">
+        <activity android:name="app.kabewe.engine.Home" android:exported="true"/>
+    </application>
+    <instrumentation android:name="app.kabewe.engine.Smoke" android:targetPackage="app.kabewe.smoke301"/>
+</manifest>

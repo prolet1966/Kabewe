@@ -1,0 +1,44 @@
+   Compiling kabewe v3.0.2 (.)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.66s
+     Running unittests src/lib.rs (target/debug/build/kabewe/3ba63853e9fbf0d2/out/kabewe-3ba63853e9fbf0d2)
+
+running 10 tests
+test discovery::restore_and_page ... ok
+test display::backoff ... ok
+test network::routing ... ok
+test gallery::queue ... ok
+test playback::plan_boundaries ... ok
+test playback::tests::limits ... ok
+test playback::tests::rotation ... ok
+test playback::random_playback ... ok
+test playback::clock_boundaries ... ok
+test playback::large ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+   Doc-tests kabewe
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Compiling kabewe v3.0.2 (.)
+    Finished `release` profile [optimized] target(s) in 0.36s
+PASS constant offset, touch, launcher takeover, next swipe, reset, framing
+72000 framing cases passed
+PASS 100000 rectangles and 1456 frame deadlines
+PASS gallery, jobs, frame actions and storage checks=14020
+PASS 102400 blur pixels, 8208 grid layouts, tone and fit
+java.net.SocketTimeoutException calls=2
+java.net.UnknownHostException calls=2
+java.net.SocketException calls=2
+java.io.IOException: HTTP 429 calls=1
+java.io.IOException: HTTP 403 calls=1
+javax.net.ssl.SSLException: TLS calls=1
+java.io.IOException: limit calls=1
+java.io.IOException: full calls=1
+PASS recovery, bounded retries, permanent errors and cancellation
+PASS truncated HTTP recovery, SHA-256, stream close, cancellation, size cap, cleanup
+built ./build/Kabewe-3.0.2-unsigned.apk
+package: name='app.kabewe.engine' versionCode='30014' versionName='3.0.2' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+9c24b883beeb30a82016aa2d9561d366a97643fc50d327798ddc9e45d92bf5a0  ./build/Kabewe-3.0.2-unsigned.apk

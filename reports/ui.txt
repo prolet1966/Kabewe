@@ -1,0 +1,22 @@
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Generating 3,072 bit RSA key pair and self-signed certificate (SHA384withRSA) with a validity of 2 days
+	for: CN=KabeweUITest
+d732f9c2355c7be946e29a99cce82fac71945351c9ddea0825fc2ee67db7ab5c  build/Kabewe-3.0.2-arm64.apk
+  mCurrentFocus=Window{4445ec7 u0 com.bbk.launcher2/com.bbk.launcher2.Launcher type=1}
+Performing Streamed Install
+Success
+Starting: Intent { cmp=app.kabewe.smoke301/app.kabewe.engine.Home }
+Status: ok
+LaunchState: WARM
+Activity: app.kabewe.smoke301/app.kabewe.engine.Home
+TotalTime: 132
+WaitTime: 135
+Complete
+INSTRUMENTATION_STATUS: ready=yes
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_RESULT: result=PASS clicks=50 checks=103
+INSTRUMENTATION_CODE: -1
+Success

@@ -1,0 +1,13 @@
+build/Kabewe-3.0.2-arm64.apk: OK
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+d732f9c2355c7be946e29a99cce82fac71945351c9ddea0825fc2ee67db7ab5c  main.apk
+PASS native timing, day boundaries, resume, shuffle, random checks=213379
+PASS 1000 orientation cycles, 369/128 -> 493/493, no preference writes, total checks=215382
+PASS cycles=100 checks=1302 stale=0
+PASS 22 component classes, nested method resolution and album filtering
+PASS 45-minute deadline and rendering across a boundary
+PASS 4824 ridge points, 12 wallpaper styles, 3 animated scenes, grid
+PASS ARM64 runtime, frame recovery and 10000 JNI geometry calls

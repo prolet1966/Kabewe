@@ -1,0 +1,10 @@
+/build/
+/target/
+*.p12
+*.jks
+*.keystore
+*.pem
+*.apk
+.env*
+qapass
+local.properties

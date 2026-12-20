@@ -1,0 +1,4 @@
+PASS tested APK d732f9c2355c7be946e29a99cce82fac71945351c9ddea0825fc2ee67db7ab5c
+PASS same certificate, permissions, Android targets, launcher and ABI as alpha.11
+PASS production APK content ['AndroidManifest.xml', 'META-INF/MANIFEST.MF', 'META-INF/QA.RSA', 'META-INF/QA.SF', 'classes.dex', 'lib/arm64-v8a/libkabewe.so', 'res/drawable/icon.xml', 'res/xml/wall.xml', 'resources.arsc']
+PASS 30 JNI exports match Java declarations
