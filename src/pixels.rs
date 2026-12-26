@@ -87,7 +87,7 @@ pub extern "system" fn Java_app_kabewe_engine_Policy_fit(
     let mut v = 0;
     for part in [
         mode.clamp(0, 2),
-        bg.clamp(0, 3),
+        if bg == 4 { 4 } else { bg.clamp(0, 3) },
         zoom.clamp(50, 250),
         x.clamp(-100, 100) + 100,
         y.clamp(-100, 100) + 100,

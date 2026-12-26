@@ -1,0 +1,25 @@
+#![allow(non_snake_case, unused_variables, unused_mut, unused_imports, unused_assignments)]
+mod catalog;
+mod collector;
+mod core;
+mod discover;
+mod displayfit;
+mod fitpresets;
+mod folder;
+mod framing;
+mod home;
+mod httpbody;
+mod icons;
+mod jni;
+mod library;
+mod networkretry;
+mod performance;
+mod policy;
+mod portraitpan;
+mod sheet;
+mod stagedimage;
+mod theme;
+mod transport;
+mod ui;
+mod walls;
+mod mirror;

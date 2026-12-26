@@ -52,7 +52,7 @@ public final class RuntimeProbe {
         android.content.SharedPreferences prefs=(android.content.SharedPreferences)java.lang.reflect.Proxy.newProxyInstance(
                 RuntimeProbe.class.getClassLoader(),new Class[]{android.content.SharedPreferences.class},(o,f,a)->a[1]);
         DisplayFit fit=new DisplayFit(prefs,3,false);
-        for(int mode=0;mode<3;mode++) for(int bg=0;bg<4;bg++){
+        for(int mode=0;mode<3;mode++) for(int bg=0;bg<5;bg++){
             out.eraseColor(0);
             fit.applyEncoded(mode+","+bg+",100,0,0");
             fit.paint(canvas,src,128,256);
@@ -60,7 +60,7 @@ public final class RuntimeProbe {
         }
         for(int scene=0;scene<3;scene++) Walls.draw(canvas,scene,null,5000);
         if(Policy.grid(1920,true,493,30,0)!=0x0006001e00110000L)throw new AssertionError("grid");
-        System.out.println("PASS 4824 ridge points, 12 wallpaper styles, 3 animated scenes, grid");
+        System.out.println("PASS 4824 ridge points, 15 wallpaper styles, 3 animated scenes, grid");
         System.out.println("PASS ARM64 runtime, frame recovery and 10000 JNI geometry calls");
     }
 }

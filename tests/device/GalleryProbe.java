@@ -34,7 +34,7 @@ public final class GalleryProbe {
  }
  static void probe()throws Exception{
   File dir=new File("synthetic-"+System.nanoTime()).getCanonicalFile();
-  if(!dir.getPath().startsWith("/data/local/tmp/kw30014.")||!dir.mkdir())throw new AssertionError("scratch");
+  if(!dir.getPath().startsWith("/data/local/tmp/kw30018.")||!dir.mkdir())throw new AssertionError("scratch");
   Core core=new Core(new ContextWrapper(null){
    public File getFilesDir(){return dir;}
    public SharedPreferences getSharedPreferences(String name,int mode){return prefs;}

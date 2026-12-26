@@ -1,0 +1,17 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=KabeweQA1217
+Signer #1 certificate SHA-256 digest: ce5a4c4349e766a475f5c754242ee6f87c2b81c2f326da1afe6eb2c2444956ae
+Signer #1 certificate SHA-1 digest: a30a6da2b373d597b68cc6959b76e2fbd078ada9
+Signer #1 certificate MD5 digest: 1ddf19b3851c01fbd71acbe30d74e62e
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: f0608334413372e60df3f51d96d4f575d606ab3eb322bd20266c14ea83050169
+Signer #1 public key SHA-1 digest: 7941495098c9e223ae7f4e680be810cd14942808
+Signer #1 public key MD5 digest: dfc5490088d347cf1ba04926153aee0d

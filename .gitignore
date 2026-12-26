@@ -8,3 +8,5 @@
 .env*
 qapass
 local.properties
+__pycache__/
+*.pyc

@@ -158,3 +158,18 @@ pub extern "system" fn Java_app_kabewe_engine_Policy_schedule(
     )
 }
 mod discovery;
+mod android;
+
+// The freestanding arm64 build has no libc. Volatile writes keep LLVM from
+// lowering this implementation back into a call to memset.
+#[cfg(target_os="android")]
+#[no_mangle]
+unsafe extern "C" fn memset(ptr:*mut core::ffi::c_void,c:i32,len:usize)->*mut core::ffi::c_void {
+ let dst=ptr.cast::<u8>();
+ let mut n=0;
+ while n<len && (dst.add(n) as usize)&7!=0 {dst.add(n).write_volatile(c as u8);n+=1;}
+ let fill=u64::from_ne_bytes([c as u8;8]);
+ while len-n>=8{dst.add(n).cast::<u64>().write_volatile(fill);n+=8;}
+ while n<len{dst.add(n).write_volatile(c as u8);n+=1;}
+ ptr
+}

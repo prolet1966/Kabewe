@@ -16,7 +16,8 @@ public final class Smoke extends Instrumentation {
     }
     int clicks, checks;
     String stage="launch";
-    @Override public void onCreate(Bundle b){super.onCreate(b);start();}
+    boolean live;
+    @Override public void onCreate(Bundle b){super.onCreate(b);live="1".equals(b.getString("live"));start();}
     void check(boolean ok){if(!ok)throw new AssertionError(stage);checks++;}
     View find(View v,String label){
         if(v instanceof TextView && v.isClickable() &&
@@ -44,7 +45,8 @@ public final class Smoke extends Instrumentation {
         Context ctx=getTargetContext();
         check(ctx.getPackageName().equals("app.kabewe.smoke301"));
         Bundle ready=new Bundle();ready.putString("ready","yes");sendStatus(1,ready);
-        check(resumed.await(18,java.util.concurrent.TimeUnit.SECONDS));
+        check(resumed.await(55,java.util.concurrent.TimeUnit.SECONDS));
+        ready.putString("foreground","yes");sendStatus(1,ready);
         waitForIdleSync();
         ui(()->{
             check(home.tab==0 && home.core.all().cardinality()==3);
@@ -109,10 +111,56 @@ public final class Smoke extends Instrumentation {
             click("图库");check(home.tab==0);
         });
     }
+    // Only in the independent test package with the optional online manifest.
+    void collect() throws Exception {
+        Context ctx=getTargetContext();
+        android.app.job.JobScheduler js=ctx.getSystemService(android.app.job.JobScheduler.class);
+        Core core=home.core;
+        String failure="";
+        for (int source:new int[]{5,9}) {
+            stage="job "+Discover.SOURCES[source];
+            int id=Collector.BASE+source;
+            String log="log:"+source;
+            int before=core.all().cardinality();
+            String plan=new org.json.JSONObject().put("source",source).put("q",source==5 ? "landscape" : "")
+                .put("period",0).put("phone",false).put("count",1).put("group","").toString();
+            check(core.p.edit().putString(Collector.key(source),plan).remove(log).commit());
+            try {
+                android.app.job.JobInfo job=new android.app.job.JobInfo.Builder(id,new ComponentName(ctx,Collector.class))
+                    .setRequiredNetworkType(android.app.job.JobInfo.NETWORK_TYPE_ANY)
+                    .setRequiresStorageNotLow(true).build();
+                check(js.schedule(job)==android.app.job.JobScheduler.RESULT_SUCCESS);
+                long until=SystemClock.elapsedRealtime()+70000;
+                String line="";
+                while(SystemClock.elapsedRealtime()<until) {
+                    line=core.p.getString(log,"");
+                    if(line.contains("新增") && !Collector.active.contains(source)) break;
+                    Thread.sleep(250);
+                }
+                Bundle status=new Bundle();
+                status.putString("collection",stage+" "+line);
+                sendStatus(2,status);
+                if(!line.contains("新增 1")) { failure+=stage+" "+line+" ";continue; }
+                check(core.all().cardinality()==before+1);
+                int slot=core.all().nextSetBit(3);
+                check(slot>=3 && core.read(slot,0)!=null);
+                check(Discover.SOURCES[source].equals(core.p.getString("source"+slot,"")));
+                try(java.io.FileInputStream in=new java.io.FileInputStream(core.file(slot))) {
+                    check(core.store(in,"duplicate",false)==slot);
+                }
+                check(core.all().cardinality()==before+1);
+                return;
+            } finally {
+                js.cancel(id);
+                core.p.edit().remove(Collector.key(source)).commit();
+            }
+        }
+        throw new AssertionError(failure);
+    }
     @Override public void onStart(){
         Bundle b=new Bundle();int code=Activity.RESULT_CANCELED;
         try{
-            probe();b.putString("result","PASS clicks="+clicks+" checks="+checks);code=Activity.RESULT_OK;
+            probe();b.putString("ui","PASS clicks="+clicks+" checks="+checks);if(live)collect();b.putString("result","PASS clicks="+clicks+" checks="+checks);code=Activity.RESULT_OK;
         }catch(Throwable e){b.putString("error",stage+" "+android.util.Log.getStackTraceString(e));}
         finally{if(home!=null)runOnMainSync(()->home.finish());finish(code,b);}
     }

@@ -5,7 +5,7 @@ from unicorn.arm64_const import UC_ARM64_REG_PC,UC_ARM64_REG_X0,UC_ARM64_REG_SP,
 import random,struct
 def load(path):
  u=Uc(UC_ARCH_ARM64,UC_MODE_ARM)
- u.mem_map(0x100000,0x100000)
+ u.mem_map(0x100000,0x500000)
  with open(path,'rb') as f:
   elf=ELFFile(f)
   relocs=elf.get_section_by_name('.rela.dyn')
@@ -17,12 +17,12 @@ def load(path):
     u.mem_write(0x100000+relocation['r_offset'],struct.pack('<Q',0x100000+relocation['r_addend']))
   names={s.name.split('_')[-1]:0x100000+s['st_value'] for s in elf.get_section_by_name('.dynsym').iter_symbols() if '_Core_' in s.name}
  def call(name,*args):
-  u.reg_write(UC_ARM64_REG_LR,0x180000)
-  u.reg_write(UC_ARM64_REG_SP,0x190000)
+  u.reg_write(UC_ARM64_REG_LR,0x580000)
+  u.reg_write(UC_ARM64_REG_SP,0x590000)
   for i,v in enumerate(args[:6]):u.reg_write(UC_ARM64_REG_X0+2+i,v)
-  for i,v in enumerate(args[6:]):u.mem_write(0x190000+8*i,struct.pack('<q',v))
-  u.emu_start(names[name],0x180000,count=50000)
-  assert u.reg_read(UC_ARM64_REG_PC)==0x180000
+  for i,v in enumerate(args[6:]):u.mem_write(0x590000+8*i,struct.pack('<q',v))
+  u.emu_start(names[name],0x580000,count=50000)
+  assert u.reg_read(UC_ARM64_REG_PC)==0x580000
   return u.reg_read(UC_ARM64_REG_X0)&((1<<(64 if name in ('day','delay') else 32))-1)
  return call
 old=load('tests/baseline/alpha11.so')

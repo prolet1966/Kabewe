@@ -1,0 +1,6 @@
+PASS signed APK 0215f301cffc4ce318bdb5627d52f71a3f1b05013a2d804c0dee8edb1723eb54
+PASS same certificate, permissions, Android targets, launcher and ABI as baseline
+PASS production APK content ['AndroidManifest.xml', 'META-INF/MANIFEST.MF', 'META-INF/QA.RSA', 'META-INF/QA.SF', 'classes.dex', 'lib/arm64-v8a/libkabewe.so', 'res/drawable/icon.xml', 'res/xml/wall.xml', 'resources.arsc']
+PASS 595 native DEX declarations match Rust exports
+PASS 865 baseline app field and method signatures preserved
+PASS 3 resource files byte-identical
